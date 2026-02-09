@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,7 +32,7 @@ export default function Navbar() {
 
           {/* DESKTOP LINKS */}
           <div className="nav-links">
-            <Link to="/">Courses</Link>
+            <Link to="/react-training">Courses</Link>
             <Link to="/">Programs</Link>
             <Link to="/">Roadmap</Link>
             <Link to="/">About</Link>
@@ -42,6 +43,7 @@ export default function Navbar() {
           <div className="cta-group">
             <button className="cta-secondary">Download Brochure</button>
             <button className="cta-primary">Enroll Now</button>
+            <ThemeToggle />
           </div>
 
           {/* HAMBURGER */}
@@ -69,6 +71,7 @@ export default function Navbar() {
           <div className="mobile-cta">
             <button className="cta-secondary">Download Brochure</button>
             <button className="cta-primary">Enroll Now</button>
+            <ThemeToggle></ThemeToggle>
           </div>
         </div>
       </div>
