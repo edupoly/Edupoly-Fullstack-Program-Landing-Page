@@ -2002,6 +2002,7 @@ html, body{
 .curriculum-head {
   width: 100%;
   padding: 26px 28px;
+  border: none;
   background: transparent;
   cursor: pointer;
   display: flex;
@@ -2279,8 +2280,6 @@ html, body{
   --text: #1e293b;
 }
 
-
-
 /* ================= THEME TOGGLE ================= */
 .theme-toggle-btn {
   padding: 10px 18px;
@@ -2343,7 +2342,7 @@ html, body{
 
 /* ================= COMPREHENSIVE LIGHT THEME ================= */
 
-/* Light theme variables - must be defined BEFORE using them */
+/* Light theme variables */
 :root.light {
   --bg: #f8fafc;
   --glass: rgba(255, 255, 255, 0.95);
@@ -2467,7 +2466,7 @@ html.light .hero-image img {
 
 /* ================= CARD AND CONTAINER FIXES ================= */
 
-/* Fix ALL card-like elements with a generic selector */
+/* Fix ALL card-like elements */
 html.light .stat-card,
 html.light .feature-card,
 html.light .course-card,
@@ -2515,28 +2514,62 @@ html.light .angular-content li::before {
   color: var(--blue-soft);
 }
 
-/* Icon containers */
+/* ================= ICON BACKGROUND FIXES - PROFESSIONAL WHITE BACKGROUND ================= */
+
+/* Icon containers - CLEAN WHITE BACKGROUND */
 html.light .neo-icon,
 html.light .takeaway-icon,
 html.light .course-icon,
 html.light .journey-icon,
 html.light .asset-icon {
-  background: linear-gradient(135deg, var(--blue), var(--red));
-  color: white;
+  background: white !important;
+  color: var(--blue) !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Clean, subtle pulse animation for light mode */
+@keyframes iconPulseLight {
+  0%, 100% {
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  50% {
+    box-shadow: 
+      0 6px 18px rgba(0, 0, 0, 0.12),
+      0 3px 6px rgba(0, 0, 0, 0.08),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
 }
 
 html.light .neo-icon {
-  box-shadow:
-    0 0 0 6px rgba(37, 99, 235, 0.1),
-    0 0 30px rgba(37, 99, 235, 0.25);
+  animation: iconPulseLight 4s ease-in-out infinite;
 }
 
-/* SVG icons in React section */
-html.light .react-highlights svg,
-html.light .react-takeaway-card svg,
-html.light .tools-header svg,
-html.light .curriculum-title svg {
-  color: var(--blue-soft);
+/* SVG icons with professional blue color */
+html.light .neo-icon svg,
+html.light .neo-icon path,
+html.light .neo-icon g,
+html.light .takeaway-icon svg,
+html.light .course-icon svg,
+html.light .journey-icon svg,
+html.light .asset-icon svg {
+  fill: var(--blue) !important;
+  color: var(--blue) !important;
+  stroke: var(--blue) !important;
+}
+
+/* React icons specifically */
+html.light .neo-icon .fa-star,
+html.light .neo-icon .fa-user-graduate,
+html.light .neo-icon .fa-building,
+html.light .neo-icon .fa-trophy {
+  fill: var(--blue) !important;
+  color: var(--blue) !important;
 }
 
 /* ================= BADGE AND TAG FIXES ================= */
@@ -2615,15 +2648,15 @@ html.light .alumni-tile:hover img {
 
 /* ================= OVERLAY FIXES ================= */
 
-/* Gradient overlays on hover */
+/* Subtle gradient overlays on hover */
 html.light .alumni-tile::before,
 html.light .takeaway-card::before,
 html.light .course-panel::before,
 html.light .neo-stat::before {
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.12),
-    rgba(220, 38, 38, 0.1)
+    rgba(37, 99, 235, 0.08),
+    rgba(220, 38, 38, 0.06)
   );
 }
 
@@ -2692,7 +2725,6 @@ html.light .project-section h4 {
 
 /* ================= IMPORTANT OVERRIDES FOR STUBBORN ELEMENTS ================= */
 
-/* If some elements still show dark colors, use these overrides */
 html.light .menu.active span,
 html.light .menu span {
   background: var(--text) !important;
@@ -2702,12 +2734,41 @@ html.light .mobile-nav a::before {
   background: linear-gradient(var(--blue), var(--red)) !important;
 }
 
-/* Fix any remaining white text on light background */
 html.light .footer-bottom,
 html.light .footer-col a,
 html.light .nav-links a,
 html.light .mobile-nav a {
   color: var(--text) !important;
+}
+
+/* ================= PROFESSIONAL SVG ICON OVERRIDES ================= */
+
+/* Force all SVG icons to use the blue color on white background */
+html.light .neo-icon svg path,
+html.light .neo-icon svg circle,
+html.light .neo-icon svg polygon,
+html.light .neo-icon svg rect {
+  fill: var(--blue) !important;
+  stroke: var(--blue) !important;
+}
+
+/* Override React Icons inline styles */
+html.light .neo-icon svg[style*="fill"] {
+  fill: var(--blue) !important;
+}
+
+html.light .neo-icon svg[style*="color"] {
+  color: var(--blue) !important;
+}
+
+/* Make sure all icon containers have clean white background */
+html.light .neo-icon,
+html.light .takeaway-icon,
+html.light .course-icon,
+html.light .journey-icon,
+html.light .asset-icon {
+  background: white !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
 }
 
 /* ================= TRANSITION FIXES ================= */
@@ -2720,4 +2781,78 @@ html.light *::after {
               color 0.3s ease, 
               border-color 0.3s ease,
               box-shadow 0.3s ease;
+}
+
+/* ================= ENHANCED LIGHT THEME EFFECTS ================= */
+
+/* Subtle border on all cards for better definition */
+html.light .stat-card,
+html.light .feature-card,
+html.light .course-card,
+html.light .neo-stat,
+html.light .alumni-tile,
+html.light .takeaway-card,
+html.light .course-panel,
+html.light .journey-card,
+html.light .react-takeaway-card,
+html.light .project-card,
+html.light .curriculum-card,
+html.light .asset-card {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Clean shadow for stats neo on hover */
+html.light .neo-stat:hover {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 10px 20px rgba(0, 0, 0, 0.04) !important;
+  transform: translateY(-8px) !important;
+}
+
+/* Professional icon hover effect */
+html.light .neo-icon:hover {
+  transform: scale(1.05);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.1),
+    0 3px 8px rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ================= FIX FOR TEXT IN GRADIENT BACKGROUNDS ================= */
+
+html.light .hero-badge,
+html.light .courses-tag,
+html.light .journey-tag,
+html.light .assets-tag,
+html.light .impact-tag,
+html.light .curriculum-tag,
+html.light .takeaways-tag,
+html.light .react-badge,
+html.light .course-badge,
+html.light .cta-primary {
+  background: linear-gradient(135deg, var(--blue), var(--red)) !important;
+  color: white !important;
+}
+
+/* ================= FINAL TOUCHES ================= */
+
+/* Ensure smooth theme transitions */
+html.light .neo-icon,
+html.light .takeaway-icon,
+html.light .course-icon,
+html.light .journey-icon,
+html.light .asset-icon {
+  transition: all 0.3s ease !important;
+}
+
+/* Remove any remaining blue glow */
+html.light .neo-icon {
+  animation: iconPulseLight 4s ease-in-out infinite;
+}
+
+html.light .takeaway-icon,
+html.light .course-icon,
+html.light .journey-icon,
+html.light .asset-icon {
+  animation: none !important;
 }

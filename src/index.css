@@ -1,24 +1,27 @@
+/* Import Syne + Fraunces */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Fraunces:wght@400;500;700&display=swap');
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Fraunces', serif;
+
+  --color-bg-dark: #0a0f29;   /* deep navy */
+  --color-bg-light: #ffffff;  /* ivory white */
+  --color-text-dark: #2c2c2c; /* refined charcoal */
+  --color-text-light: #fdfdfd;
+  --color-accent: #d4af37;    /* gold accent */
+
+  font-family: var(--font-body);
+  line-height: 1.6;
   font-weight: 400;
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: var(--color-text-light);
+  background-color: var(--color-bg-dark);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
 }
 
 body {
@@ -27,47 +30,78 @@ body {
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-
-  /* ❌ remove flex layout */
   display: block;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
 }
 
-
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Headings: Syne, bold, uppercase */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  margin: 0.5em 0;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+/* Body text: Fraunces, elegant serif */
+p, span, li {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-text-light);
+}
+
+/* Links */
+a {
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #f7e7ce; /* champagne hover */
+}
+
+/* Buttons: minimalist luxury */
+button {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 0.6em 1.4em;
+  font-size: 1em;
+  background: transparent;
+  color: var(--color-accent);
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: all 0.3s ease;
 }
 button:hover {
-  border-color: #646cff;
+  
+  color: var(--color-bg-dark);
 }
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+ 
 }
 
-
+/* Responsive light mode */
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color: var(--color-text-dark);
+    background-color: var(--color-bg-light);
   }
-  a:hover {
-    color: #747bff;
+  body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-dark);
   }
   button {
-    background-color: #f9f9f9;
+    
+    color: var(--color-text-dark);
   }
+ 
 }
