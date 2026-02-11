@@ -3,8 +3,10 @@ import AlumniWall from "../components/AlumniWall";
 import TrainingKeyTakeaways from "../components/TrainingKeyTakeaways";
 import CoursesSpectrum from "../components/CoursesSpectrum";
 import LearningJourney from "../components/LearningJourney";
+import SmartMarketing from "../components/SmartMarketing";
 export default function Home() {
-  return (
+  return (<>
+  <SmartMarketing></SmartMarketing>
     <div className="page">
 
       {/* HERO */}
@@ -56,5 +58,6 @@ export default function Home() {
       <LearningJourney />
 
     </div>
-  );
+ 
+  </> );
 }

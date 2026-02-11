@@ -2272,6 +2272,11 @@ html, body{
 
 
 
+
+
+
+
+
 /* ================= LIGHT THEME OVERRIDES ================= */
 :root.light {
   --bg: #f8fafc;
@@ -2855,4 +2860,327 @@ html.light .course-icon,
 html.light .journey-icon,
 html.light .asset-icon {
   animation: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   SMART MARKETING PAGE — THEME INTEGRATION
+   Supports both Dark (default) & Light modes
+   ========================================= */
+
+/* -----------------------------------------
+   STEP 1: DARK THEME VARIABLES (Your Default)
+   Applied to :root (no .light class)
+----------------------------------------- */
+:root {
+  /* Core Brand Colors (Static) */
+  --smart-primary: #6d5dfc;
+  --smart-primary-soft: #8b5cf6;
+  --smart-red-start: #ef4444;
+  --smart-blue-end: #3b82f6;
+
+  /* Dark Theme Specific (Matches your site's dark aesthetic) */
+  --smart-bg: #0f172a;        /* Deep navy */
+  --smart-card-bg: #1e293b;   /* Slate-800 */
+  --smart-text: #f1f5f9;      /* Slate-100 */
+  --smart-muted: #94a3b8;     /* Slate-400 */
+  --smart-border: rgba(255, 255, 255, 0.1);
+
+  /* Icon Backgrounds (Dark Mode) */
+  --icon-blue-bg: #1e3a5f;
+  --icon-blue-color: #60a5fa;
+  --icon-green-bg: #1a3b2e;
+  --icon-green-color: #4ade80;
+  --icon-orange-bg: #4a2e1e;
+  --icon-orange-color: #fb923c;
+  --icon-purple-bg: #3b2e4a;
+  --icon-purple-color: #c084fc;
+}
+
+/* -----------------------------------------
+   STEP 2: LIGHT THEME OVERRIDES
+   Activates when <html class="light">
+----------------------------------------- */
+html.light {
+  --smart-bg: #f8faff;
+  --smart-card-bg: #ffffff;
+  --smart-text: #0f172a;
+  --smart-muted: #64748b;
+  --smart-border: rgba(15, 23, 42, 0.08);
+
+  /* Icon Backgrounds (Light Mode - Your Original Design) */
+  --icon-blue-bg: #eef2ff;
+  --icon-blue-color: #4f46e5;
+  --icon-green-bg: #ecfdf5;
+  --icon-green-color: #059669;
+  --icon-orange-bg: #fff7ed;
+  --icon-orange-color: #ea580c;
+  --icon-purple-bg: #f5f3ff;
+  --icon-purple-color: #7c3aed;
+}
+
+/* -----------------------------------------
+   STEP 3: BASE STYLES (Theme Aware)
+----------------------------------------- */
+body {
+  background-color: var(--smart-bg);
+  color: var(--smart-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero {
+  padding: 90px 20px 60px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  background: linear-gradient(to right, var(--smart-red-start), var(--smart-blue-end)) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  font-weight: bold;
+}
+
+.hero p {
+  max-width: 820px;
+  margin: 22px auto 40px;
+  font-size: 18px;
+  color: var(--smart-muted);
+}
+
+/* ---------- HERO ACTIONS ---------- */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--smart-primary), var(--smart-primary-soft));
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(109, 93, 252, 0.28);
+}
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(109, 93, 252, 0.38);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--smart-border);
+  color: var(--smart-text);
+}
+html.light .btn.outline {
+  background: #fff; /* Specific to light mode for the exact look */
+  border: 2px solid #e5e7eb;
+  color: #0f172a;
+}
+.btn.outline:hover {
+  border-color: var(--smart-primary);
+  color: var(--smart-primary);
+}
+
+/* ---------- TRUST BADGE ---------- */
+.trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 14px;
+  color: var(--smart-muted);
+  font-size: 14px;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--smart-card-bg); /* Dynamic border */
+  margin-left: -10px;
+}
+.avatars img:first-child {
+  margin-left: 0;
+}
+
+/* ---------- FEATURES GRID ---------- */
+.features {
+  max-width: 1400px;
+  margin: 70px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+/* ---------- PREMIUM CARD (EXACT DESIGN) ---------- */
+.card {
+  position: relative;
+  border-radius: 20px;
+  padding: 38px;
+  background: var(--smart-card-bg);
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--smart-border);
+  z-index: 0;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card:hover {
+  transform: translateY(-6px);
+  cursor: pointer;
+}
+
+/* Premium Animated Gradient Border */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  background: conic-gradient(
+    from 0deg,
+    var(--smart-red-start),
+    var(--smart-blue-end),
+    var(--smart-red-start)
+  );
+  animation: rotateBorder 8s linear infinite;
+  z-index: -2;
+}
+
+/* Inner Mask */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--smart-card-bg);
+  border-radius: 18px;
+  z-index: -1;
+}
+
+/* Glow effect on hover */
+.card:hover::before {
+  filter: blur(8px);
+  opacity: 0.85;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- CARD ICONS (Theme Aware) ---------- */
+.icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.icon.blue {
+  background: var(--icon-blue-bg);
+  color: var(--icon-blue-color);
+}
+.icon.green {
+  background: var(--icon-green-bg);
+  color: var(--icon-green-color);
+}
+.icon.orange {
+  background: var(--icon-orange-bg);
+  color: var(--icon-orange-color);
+}
+.icon.purple {
+  background: var(--icon-purple-bg);
+  color: var(--icon-purple-color);
+}
+
+/* ---------- CARD TYPOGRAPHY ---------- */
+.card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--smart-text);
+}
+
+.card small {
+  color: var(--smart-muted);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--smart-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* -----------------------------------------
+   STEP 4: RESPONSIVE DESIGN (Unchanged)
+----------------------------------------- */
+@media (max-width: 1024px) {
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 38px;
+  }
+  .hero-actions {
+    flex-direction: column;
+  }
+  .trust {
+    margin-top: 12px;
+    margin-left: 0;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
 }
