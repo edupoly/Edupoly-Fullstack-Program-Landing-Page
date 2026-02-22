@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Ready Fullstack | AI Powered Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: #6366f1;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Floating Animation for Logos */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .float-icon {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .delay-1 {
+            animation-delay: 0.5s;
+        }
+
+        .delay-2 {
+            animation-delay: 1.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 2s;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="flex justify-between items-center px-10 py-6 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold tracking-tighter">TECH<span class="text-indigo-500">LAB</span></div>
+        <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-500">
+            <a href="#" class="hover:text-white">Curriculum</a>
+            <a href="#" class="hover:text-white">AI Tools</a>
+            <a href="#" class="hover:text-white">Placements</a>
+        </div>
+        <button class="bg-indigo-600 px-6 py-2 rounded-full text-sm font-semibold hover:bg-indigo-500 transition">Apply
+            Now</button>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-10 py-20 flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 z-10">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                Become Job Ready Fullstack with <span class="gradient-text">AI Powered Developer</span>
+            </h1>
+            <p class="mt-6 text-gray-600 text-lg max-w-lg">
+                Master the MERN stack integrated with GitHub Copilot, OpenAI API, and modern DevOps. Build
+                industry-grade projects and get interview-ready from Day 1.
+            </p>
+            <div class="mt-10 flex space-x-4">
+                <button
+                    class="bg-indigo-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-indigo-700 shadow-lg">Start
+                    Learning
+                    Free</button>
+                <button
+                    class="border border-gray-300 px-8 py-4 rounded-lg font-bold hover:bg-gray-50 transition">Explore
+                    Syllabus</button>
+            </div>
+        </div>
+
+        <div class="md:w-1/2 relative h-[400px] w-full mt-20 md:mt-0 flex justify-center items-center">
+            <div class="absolute w-64 h-64 bg-indigo-600/20 blur-[100px] rounded-full"></div>
+
+            <div class="grid grid-cols-3 gap-12 relative">
+                <div class="float-icon delay-1 flex flex-col items-center"><i
+                        class="fab fa-react text-5xl text-cyan-400"></i><span class="text-xs mt-2">React</span></div>
+                <div class="float-icon delay-2 flex flex-col items-center"><i
+                        class="fab fa-docker text-5xl text-blue-500"></i><span class="text-xs mt-2">Docker</span></div>
+                <div class="float-icon delay-3 flex flex-col items-center"><i
+                        class="fab fa-aws text-5xl text-orange-400"></i><span class="text-xs mt-2">AWS</span></div>
+                <div class="float-icon delay-2 flex flex-col items-center"><i
+                        class="fab fa-node-js text-5xl text-green-500"></i><span class="text-xs mt-2">Node.js</span>
+                </div>
+                <div class="float-icon delay-1 flex flex-col items-center"><i
+                        class="fab fa-git-alt text-5xl text-orange-600"></i><span class="text-xs mt-2">Git</span></div>
+                <div class="float-icon delay-3 flex flex-col items-center"><i
+                        class="fas fa-database text-5xl text-yellow-500"></i><span class="text-xs mt-2">MongoDB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-10 py-24">
+        <h2 class="text-3xl font-bold text-center mb-16">Why this program?</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-user-tie text-indigo-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Profile Building from DAY1</h3>
+                <p class="text-gray-600 text-sm">We optimize your GitHub and LinkedIn profiles the moment you start,
+                    ensuring you're visible to recruiters.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-robot text-purple-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">AI Tools & Techniques</h3>
+                <p class="text-gray-600 text-sm">Learn to use AI as your pair programmer. Master prompting and AI
+                    debugging to increase efficiency.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-clipboard-check text-blue-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Interview Ready Prep</h3>
+                <p class="text-gray-600 text-sm">Topic-wise mock interviews and system design rounds to kill the
+                    "interview fear."</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-pink-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-code text-pink-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Strong Fundamentals</h3>
+                <p class="text-gray-600 text-sm">Deep dive into JS Core, DOM, and browser engines. We don't just teach
+                    frameworks; we teach engineering.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-brain text-green-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Intense Problem Solving</h3>
+                <p class="text-gray-600 text-sm">Daily DSA and logical reasoning challenges to sharpen your brain for
+                    top-tier tech companies.</p>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl">
+                <div class="w-12 h-12 bg-orange-600/20 rounded-lg flex items-center justify-center mb-6">
+                    <i class="fas fa-project-diagram text-orange-500 text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Industry Best Practices</h3>
+                <p class="text-gray-600 text-sm">Learn Clean Code, CI/CD, Testing, and Cloud deployment exactly how the
+                    big tech firms do it.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center border-t border-gray-200 text-gray-500 text-sm">
+        © 2026 TechLab Academy. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>
