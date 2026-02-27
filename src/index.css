@@ -1,107 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= ROOT ================= */
+
 :root {
   --font-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  --color-bg-dark: #0a0f29;   /* deep navy */
-  --color-bg-light: #ffffff;  /* ivory white */
-  --color-text-dark: #2c2c2c; /* refined charcoal */
-  --color-text-light: #fdfdfd;
-   /* gold accent */
+  --bg: #020617;
+  --card: rgba(17, 24, 39, 0.75);
+  --text: #f9fafb;
+  --subtext: #9ca3af;
+  --border: rgba(99,102,241,0.15);
 
   font-family: var(--font-body);
-  font-weight: 400;
-  color-scheme: light dark;
-  color: var(--color-text-light);
-  background-color: var(--color-bg-dark);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color: var(--text);
+  background-color: var(--bg);
 }
+
+/* ================= BODY ================= */
 
 body {
   margin: 0;
   padding: 0;
-  width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  display: block;
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-light);
+  background: var(--bg);
+  color: var(--text);
 }
 
-/* Headings: Apple San Francisco, bold, uppercase */
+/* ================= TYPOGRAPHY ================= */
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0.5em 0;
 }
 
-/* Body text */
 p, span, li {
-  font-family: var(--font-body);
-  font-weight: 400;
- 
-  color: var(--color-text-light);
+  color: var(--subtext);
 }
 
-/* Links */
-a {
-  font-weight: 500;
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-a:hover {
-  color: #f7e7ce; /* champagne hover */
+/* ================= FLOAT ANIMATION ================= */
+
+@keyframes floatSmooth {
+  0% { transform: translateY(0px); }
+  25% { transform: translateY(-6px); }
+  50% { transform: translateY(-12px); }
+  75% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
 }
 
-/* Buttons */
-button {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  border: 1px solid var(--color-accent);
-  border-radius: 8px;
-  padding: 0.6em 1.4em;
-  font-size: 1em;
-  background: transparent;
-  color: var(--color-accent);
+.float {
+  animation: floatSmooth 7s ease-in-out infinite;
+}
+
+.float:hover {
+  transform: scale(1.08);
+}
+
+/* DELAYS */
+.delay-1 { animation-delay: 0.6s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 1s; }
+.delay-4 { animation-delay: 1.4s; }
+.delay-5 { animation-delay: 1.8s; }
+.delay-6 { animation-delay: 2.2s; }
+.delay-7 { animation-delay: 3s; }
+.delay-8 { animation-delay: 2.6s; }
+.delay-9 { animation-delay: 3.4s; }
+
+/* ================= TIMELINE ================= */
+
+.timeline-wrapper {
+  position: relative;
+}
+
+/* LINE */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #6366f1, #a855f7);
+  opacity: 0.35;
+}
+
+/* ROW */
+.timeline-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.timeline-row.left {
+  justify-content: flex-start;
+}
+
+.timeline-row.right {
+  justify-content: flex-end;
+}
+
+/* CARD */
+.timeline-card {
+  width: 45%;
+  padding: 28px 32px;
+  border-radius: 20px;
   cursor: pointer;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+
   transition: all 0.3s ease;
 }
-button:hover {
-  color: var(--color-bg-dark);
-}
-button:focus,
-button:focus-visible {
-  outline: none;
+
+.timeline-card:hover {
+  border-color: #6366f1;
+  box-shadow: 0 20px 40px rgba(99,102,241,0.2);
+  transform: translateY(-4px);
 }
 
-/* Responsive light mode */
-@media (prefers-color-scheme: light) {
-  :root {
-    color: var(--color-text-dark);
-    background-color: var(--color-bg-light);
+/* TEXT */
+.timeline-card h3 {
+  color: var(--text);
+}
+
+.timeline-card p {
+  color: var(--subtext);
+}
+
+/* DOT */
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+
+  box-shadow:
+    0 0 15px rgba(99,102,241,0.6),
+    0 0 30px rgba(168,85,247,0.4);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 20px;
+    transform: none;
   }
-  body {
-    background-color: var(--color-bg-light);
-    color: var(--color-text-dark);
+
+  .timeline-card {
+    width: calc(100% - 60px);
+    margin-left: 60px;
   }
-  /* Headings with gradient in light mode */
-  h1, h2, h3, h4, h5, h6 {
-    background: linear-gradient(to right, #ef4444, #3b82f6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin: 0.5em 0;
-  }
-  button {
-    color: var(--color-text-dark);
+
+  .timeline-dot {
+    left: 20px;
   }
 }
+
+/* ================= LIGHT MODE (ONLY CLEAN FIX) ================= */
+
+html.light {
+  --bg: #f8fafc;
+  --card: rgba(255,255,255,0.98);
+  --text: #0f172a;
+  --subtext: #475569;
+  --border: rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6 {
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CARD FIX */
+html.light .timeline-card {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+html.light .timeline-card:hover {
+  box-shadow: 0 20px 40px rgba(99,102,241,0.15);
+}
+
+/* DOT CLEAN */
+html.light .timeline-dot {
+  border: 4px solid white;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.1),
+    0 0 15px rgba(99,102,241,0.2);
+}
+
+/* ICON COLORS FIX */
+html.light .timeline-card i {
+  opacity: 1;
+}
+
+/* BRAND COLORS */
+html.light .fa-git-alt { color: #f97316 !important; }
+html.light .fa-html5 { color: #ef4444 !important; }
+html.light .fa-css3 { color: #3b82f6 !important; }
+html.light .fa-robot { color: #6366f1 !important; }
+
+html.light .fa-js { color: #facc15 !important; }
+html.light .fa-react { color: #38bdf8 !important; }
+html.light .fa-project-diagram { color: #a855f7 !important; }
+html.light .fa-server { color: #1f2937 !important; }
+
+html.light .fa-node { color: #16a34a !important; }
+html.light .fa-exchange-alt { color: #3b82f6 !important; }
+html.light .fa-shield-alt { color: #ef4444 !important; }
+html.light .fa-sitemap { color: #6366f1 !important; }
+
+html.light .fa-leaf { color: #22c55e !important; }
+html.light .fa-database { color: #3b82f6 !important; }
+html.light .fa-docker { color: #38bdf8 !important; }
+html.light .fa-aws { color: #fb923c !important; }
+
+html.light .fa-brain { color: #ec4899 !important; }
+html.light .fa-link { color: #6b7280 !important; }
+html.light .fa-code-branch { color: #6366f1 !important; }
+html.light .fa-rocket { color: #a855f7 !important; }

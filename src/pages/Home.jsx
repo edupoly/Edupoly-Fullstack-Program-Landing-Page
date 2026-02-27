@@ -4,8 +4,10 @@ import TrainingKeyTakeaways from "../components/TrainingKeyTakeaways";
 import CoursesSpectrum from "../components/CoursesSpectrum";
 import LearningJourney from "../components/LearningJourney";
 import SmartMarketing from "../components/SmartMarketing";
+import FullstackAIPage from "../components/FullstackAIPage";
 export default function Home() {
   return (<>
+  <FullstackAIPage></FullstackAIPage>
   <SmartMarketing></SmartMarketing>
     <div className="page">
 
