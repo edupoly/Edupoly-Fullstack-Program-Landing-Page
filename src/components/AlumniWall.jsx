@@ -1,4 +1,7 @@
+// Component to showcase companies where alumni are placed
 export default function AlumniWall() {
+
+  // Array of company logo URLs
   const companies = [
     "https://edupoly.in/assets/epam_logo_light.svg",
     "https://edupoly.in/assets/Cognizant_logo_2022.png",
@@ -16,20 +19,36 @@ export default function AlumniWall() {
 
   return (
     <section className="alumni-wall">
+
+      {/* ===== HEADER SECTION ===== */}
       <div className="alumni-header">
+
+        {/* Title */}
         <h2>Our Alumni Students work at</h2>
+
+        {/* Description */}
         <p>
           We are proud to have our students placed in some of the leading
           organizations worldwide.
         </p>
       </div>
 
+      {/* ===== GRID OF COMPANY LOGOS ===== */}
       <div className="alumni-grid">
+
+        {/* Loop through company logos */}
         {companies.map((logo, index) => (
           <div className="alumni-tile" key={index}>
-            <img src={logo} alt="Alumni Company Logo" />
+
+            {/* Company logo */}
+            <img
+              src={logo}
+              alt="Alumni Company Logo"
+              loading="lazy" // improves performance
+            />
           </div>
         ))}
+
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+// Importing icons for each section (visual clarity)
 import {
   FaBookOpen,
   FaQuestionCircle,
@@ -8,18 +9,25 @@ import {
   FaSyncAlt
 } from "react-icons/fa";
 
+// Main component for Learning Journey section
 export default function LearningJourney() {
+
+  // Data for each learning stage (acts like structured content config)
   const sections = [
     {
-      icon: <FaBookOpen />,
+      icon: <FaBookOpen />, // Icon for this section
       title: "Course Resources",
       intro: "Updated, simplified and step-by-step resource material.",
+
+      // Benefits user gains
       benefits: [
         "Aligned with latest technology & methodologies",
         "Easy to grasp for beginners",
         "Logical flow for complex topics",
         "Ideal for problem-solving & practice"
       ],
+
+      // What platform provides
       provides: [
         "Latest syllabus as per version updates",
         "Updated case studies & use cases",
@@ -27,6 +35,7 @@ export default function LearningJourney() {
         "Trending problem-solving techniques & patterns"
       ]
     },
+
     {
       icon: <FaQuestionCircle />,
       title: "Interview Questions",
@@ -43,6 +52,7 @@ export default function LearningJourney() {
         "Separate practical & conceptual questions"
       ]
     },
+
     {
       icon: <FaProjectDiagram />,
       title: "Major Projects",
@@ -59,6 +69,7 @@ export default function LearningJourney() {
         "Project-based interview questions"
       ]
     },
+
     {
       icon: <FaCubes />,
       title: "Capstone Mini Projects",
@@ -75,6 +86,7 @@ export default function LearningJourney() {
         "Debugging & problem-solving mastery"
       ]
     },
+
     {
       icon: <FaCode />,
       title: "Code Base & Class Recordings",
@@ -91,6 +103,7 @@ export default function LearningJourney() {
         "Advanced linting & code management"
       ]
     },
+
     {
       icon: <FaUserCheck />,
       title: "Mock Interviews & Daily Discussions",
@@ -107,6 +120,7 @@ export default function LearningJourney() {
         "Insights from industry experts & alumni"
       ]
     },
+
     {
       icon: <FaSyncAlt />,
       title: "Latest Updates",
@@ -128,30 +142,47 @@ export default function LearningJourney() {
   return (
     <section className="learning-journey">
 
-      {/* HEADER */}
+      {/* ===== HEADER SECTION ===== */}
       <div className="journey-header">
+
+        {/* Small tag */}
         <span className="journey-tag">Learning Experience</span>
+
+        {/* Main heading */}
         <h2>Your Complete Learning Journey at Edupoly</h2>
+
+        {/* Description */}
         <p>
           From fundamentals to interviews — every stage is structured,
           practical, and industry aligned.
         </p>
       </div>
 
-      {/* JOURNEY */}
+      {/* ===== JOURNEY TRACK ===== */}
       <div className="journey-track">
+
+        {/* Loop through all sections */}
         {sections.map((item, index) => (
           <div className="journey-card" key={index}>
 
+            {/* Icon section */}
             <div className="journey-icon">
               {item.icon}
             </div>
 
+            {/* Content section */}
             <div className="journey-content">
+
+              {/* Title */}
               <h3>{item.title}</h3>
+
+              {/* Intro line */}
               <p className="journey-intro">{item.intro}</p>
 
+              {/* Two-column layout */}
               <div className="journey-columns">
+
+                {/* Left column → Benefits */}
                 <div>
                   <h4>What You Gain</h4>
                   <ul>
@@ -161,6 +192,7 @@ export default function LearningJourney() {
                   </ul>
                 </div>
 
+                {/* Right column → Platform provides */}
                 <div>
                   <h4>What Edupoly Provides</h4>
                   <ul>
@@ -169,6 +201,7 @@ export default function LearningJourney() {
                     ))}
                   </ul>
                 </div>
+
               </div>
             </div>
 

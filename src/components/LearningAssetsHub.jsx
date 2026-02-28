@@ -1,3 +1,4 @@
+// Importing icons for each section (visual meaning for users)
 import {
   FaBookOpen,
   FaQuestionCircle,
@@ -9,18 +10,25 @@ import {
   FaSyncAlt
 } from "react-icons/fa";
 
+// Main component for Learning Assets understanding
 export default function LearningAssetsHub() {
+
+  // Structured data representing all learning resources
   const sections = [
     {
-      icon: <FaBookOpen />,
+      icon: <FaBookOpen />, // Icon for visual representation
       title: "Course Resources",
       intro: "Updated, simplified and step-by-step learning material.",
+
+      // What user gains
       gain: [
         "Aligned with current technologies & methodologies",
         "Beginner-friendly explanations",
         "Logical flow for complex concepts",
         "Ideal for problem-solving & practice"
       ],
+
+      // What platform provides
       provide: [
         "Latest syllabus as per version updates",
         "Updated case studies & real-time scenarios",
@@ -28,6 +36,7 @@ export default function LearningAssetsHub() {
         "Trending problem-solving techniques & patterns"
       ]
     },
+
     {
       icon: <FaQuestionCircle />,
       title: "Interview Questions",
@@ -44,6 +53,7 @@ export default function LearningAssetsHub() {
         "Separate practical & conceptual questions"
       ]
     },
+
     {
       icon: <FaProjectDiagram />,
       title: "Major Projects",
@@ -60,6 +70,7 @@ export default function LearningAssetsHub() {
         "Project-specific interview questions"
       ]
     },
+
     {
       icon: <FaCubes />,
       title: "Capstone Mini Projects",
@@ -76,6 +87,7 @@ export default function LearningAssetsHub() {
         "Debugging & problem-solving mastery"
       ]
     },
+
     {
       icon: <FaCode />,
       title: "Code Base & Class Recordings",
@@ -92,6 +104,7 @@ export default function LearningAssetsHub() {
         "Linting & code management practices"
       ]
     },
+
     {
       icon: <FaUserCheck />,
       title: "Mock Interviews & Discussions",
@@ -108,23 +121,25 @@ export default function LearningAssetsHub() {
         "Insights from industry experts & alumni"
       ]
     },
-        {
-    icon: <FaChalkboardTeacher />,
-    title: "Mentorship & Guidance",
-    intro: "Personalized support to help you grow into a confident professional.",
-    gain: [
+
+    {
+      icon: <FaChalkboardTeacher />,
+      title: "Mentorship & Guidance",
+      intro: "Personalized support to help you grow into a confident professional.",
+      gain: [
         "Direct guidance from experienced mentors",
         "Clarity on career paths & opportunities",
         "Confidence in tackling real-world challenges",
         "Improved decision-making for interviews & projects"
-    ],
-    provide: [
+      ],
+      provide: [
         "One-on-one mentorship sessions",
         "Career counseling & roadmap planning",
         "Feedback on projects & assignments",
         "Continuous motivation & professional advice"
-    ]
+      ]
     },
+
     {
       icon: <FaSyncAlt />,
       title: "Latest Updates",
@@ -146,40 +161,63 @@ export default function LearningAssetsHub() {
   return (
     <section className="learning-assets">
 
-      {/* HEADER */}
+      {/* ===== HEADER SECTION ===== */}
       <div className="assets-header">
+
+        {/* Tag line */}
         <span className="assets-tag">Learning Ecosystem</span>
+
+        {/* Main heading */}
         <h2>Course Resources & Learning Assets</h2>
+
+        {/* Description */}
         <p>
           Everything you need — from learning materials to interviews —
           structured to make you industry-ready.
         </p>
       </div>
 
-      {/* GRID */}
+      {/* ===== GRID SECTION ===== */}
       <div className="assets-grid">
+
+        {/* Loop through all sections */}
         {sections.map((sec, i) => (
           <div className="asset-card" key={i}>
 
-            <div className="asset-icon">{sec.icon}</div>
+            {/* Icon */}
+            <div className="asset-icon">
+              {sec.icon}
+            </div>
 
+            {/* Title */}
             <h3>{sec.title}</h3>
+
+            {/* Intro text */}
             <p className="asset-intro">{sec.intro}</p>
 
+            {/* Two-column layout */}
             <div className="asset-cols">
+
+              {/* Left column → Gains */}
               <div>
                 <h4>What You Gain</h4>
                 <ul>
-                  {sec.gain.map((g, j) => <li key={j}>{g}</li>)}
+                  {sec.gain.map((g, j) => (
+                    <li key={j}>{g}</li>
+                  ))}
                 </ul>
               </div>
 
+              {/* Right column → Provides */}
               <div>
                 <h4>What Edupoly Provides</h4>
                 <ul>
-                  {sec.provide.map((p, j) => <li key={j}>{p}</li>)}
+                  {sec.provide.map((p, j) => (
+                    <li key={j}>{p}</li>
+                  ))}
                 </ul>
               </div>
+
             </div>
 
           </div>

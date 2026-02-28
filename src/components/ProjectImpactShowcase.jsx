@@ -1,10 +1,16 @@
+// Importing icons for visual sections
 import { FaLayerGroup, FaTools, FaArrowRight } from "react-icons/fa";
 
+// Main component that showcases real-world projects
 export default function ProjectImpactShowcase() {
+
+  // Data for all projects (acts like a mini database)
   const projects = [
     {
       title: "Finserve Project",
       image: "https://edupoly.in/assets/finserv%20project.png",
+
+      // Features/modules implemented in the project
       modules: [
         "Loan Pre-Processing",
         "Downpayment",
@@ -13,6 +19,8 @@ export default function ProjectImpactShowcase() {
         "Authentication",
         "Role-based Authorization (Manager / Agent / Customer)"
       ],
+
+      // Tools & technologies used
       tools: [
         "JWT Authentication",
         "Redux Toolkit",
@@ -66,30 +74,46 @@ export default function ProjectImpactShowcase() {
   return (
     <section className="project-impact">
 
-      {/* HEADER */}
+      {/* ===== HEADER SECTION ===== */}
       <div className="project-impact-header">
+
+        {/* Small tag */}
         <span className="impact-tag">Real World Exposure</span>
+
+        {/* Main heading */}
         <h2>Projects That Prove Your Skills</h2>
+
+        {/* Description */}
         <p>
           Our projects simulate real-world enterprise applications,
           preparing you for production-level development.
         </p>
       </div>
 
-      {/* PROJECTS */}
+      {/* ===== PROJECT CARDS ===== */}
       <div className="project-cards">
+
+        {/* Looping through all projects */}
         {projects.map((project, index) => (
           <div className="project-card" key={index}>
 
+            {/* Project image */}
             <div className="project-image">
               <img src={project.image} alt={project.title} />
             </div>
 
+            {/* Project details */}
             <div className="project-content">
+
+              {/* Project title */}
               <h3>{project.title}</h3>
 
+              {/* Modules section */}
               <div className="project-section">
-                <h4><FaLayerGroup /> Modules</h4>
+                <h4>
+                  <FaLayerGroup /> Modules
+                </h4>
+
                 <ul>
                   {project.modules.map((m, i) => (
                     <li key={i}>{m}</li>
@@ -97,8 +121,12 @@ export default function ProjectImpactShowcase() {
                 </ul>
               </div>
 
+              {/* Tools section */}
               <div className="project-section">
-                <h4><FaTools /> Tools & Techniques</h4>
+                <h4>
+                  <FaTools /> Tools & Techniques
+                </h4>
+
                 <ul>
                   {project.tools.map((t, i) => (
                     <li key={i}>{t}</li>
@@ -111,24 +139,35 @@ export default function ProjectImpactShowcase() {
         ))}
       </div>
 
-      {/* CTA */}
+      {/* ===== CTA SECTION ===== */}
       <div className="projects-cta">
+
+        {/* Call to action button */}
         <button className="cta-primary">
-          View Complete List of Projects & Challenges <FaArrowRight />
+          View Complete List of Projects & Challenges 
+          <FaArrowRight />
         </button>
       </div>
 
-      {/* WHY ANGULAR */}
+      {/* ===== CAREER SECTION (Angular Info) ===== */}
       <div className="angular-career">
 
+        {/* Left content */}
         <div className="angular-content">
+
+          {/* Tag */}
           <span className="impact-tag">Career Advantage</span>
+
+          {/* Heading */}
           <h2>Why Learn Angular?</h2>
+
+          {/* Description */}
           <p>
             Angular is a powerful framework backed by Google, widely used
             for building scalable, enterprise-grade web applications.
           </p>
 
+          {/* Benefits list */}
           <ul>
             <li>Highly in-demand skill</li>
             <li>Excellent job opportunities</li>
@@ -138,6 +177,7 @@ export default function ProjectImpactShowcase() {
           </ul>
         </div>
 
+        {/* Right image (graph or illustration) */}
         <div className="angular-graph">
           <img
             src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"

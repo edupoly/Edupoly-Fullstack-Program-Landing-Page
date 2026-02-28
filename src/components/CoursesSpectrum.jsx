@@ -1,3 +1,4 @@
+// Importing icons for course visuals and meta info
 import {
   FaReact,
   FaNodeJs,
@@ -10,15 +11,18 @@ import {
   FaStar
 } from "react-icons/fa";
 
+// Main component to showcase all available courses
 export default function CoursesSpectrum() {
+
+  // Courses data (acts like a mini database)
   const courses = [
     {
-      tag: "ReactJS",
+      tag: "ReactJS", // small badge label
       title: "ReactJS Application Development",
       desc: "Industry best practices with real-time projects",
       hours: "100 Hrs",
       rating: "3988",
-      icon: <FaReact />
+      icon: <FaReact /> // icon for visual identity
     },
     {
       tag: "MERN",
@@ -81,38 +85,60 @@ export default function CoursesSpectrum() {
   return (
     <section className="courses-spectrum">
 
-      {/* HEADER */}
+      {/* ===== HEADER SECTION ===== */}
       <div className="courses-header">
+
+        {/* Small tag */}
         <span className="courses-tag">Programs We Offer</span>
+
+        {/* Main heading */}
         <h2>Courses We Provide</h2>
+
+        {/* Description */}
         <p>
           Structured, practical, and industry-aligned programs designed to
           make you job ready.
         </p>
       </div>
 
-      {/* GRID */}
+      {/* ===== COURSES GRID ===== */}
       <div className="courses-grid">
+
+        {/* Loop through courses array */}
         {courses.map((course, index) => (
           <div className="course-panel" key={index}>
 
-            {/* TOP */}
+            {/* TOP SECTION (icon + badge) */}
             <div className="course-top">
-              <div className="course-icon">{course.icon}</div>
-              <span className="course-badge">{course.tag}</span>
+              <div className="course-icon">
+                {course.icon}
+              </div>
+
+              <span className="course-badge">
+                {course.tag}
+              </span>
             </div>
 
-            {/* BODY */}
+            {/* COURSE TITLE */}
             <h3>{course.title}</h3>
-            <p className="course-desc">{course.desc}</p>
 
-            {/* META */}
+            {/* COURSE DESCRIPTION */}
+            <p className="course-desc">
+              {course.desc}
+            </p>
+
+            {/* META INFO (hours + rating) */}
             <div className="course-meta">
-              <span><FaClock /> {course.hours}</span>
-              <span><FaStar /> {course.rating}</span>
+              <span>
+                <FaClock /> {course.hours}
+              </span>
+
+              <span>
+                <FaStar /> {course.rating}
+              </span>
             </div>
 
-            {/* CTA */}
+            {/* CTA BUTTON */}
             <button className="course-btn">
               View Details →
             </button>

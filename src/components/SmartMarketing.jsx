@@ -1,32 +1,52 @@
 // src/pages/SmartMarketing.jsx
+
+// Importing React (needed for JSX)
 import React from 'react';
- // We will create this next
 
 // --- Reusable Child Components ---
 
+// Small trust badge component (used in hero section)
 const TrustBadge = () => (
   <div className="trust">
+
+    {/* User avatars (just for social proof UI) */}
     <div className="avatars">
       <img src="https://i.pravatar.cc/40?img=12" alt="User" />
       <img src="https://i.pravatar.cc/40?img=32" alt="User" />
       <img src="https://i.pravatar.cc/40?img=45" alt="User" />
     </div>
-    <span>Over <strong>10,000+</strong> professionals trust us</span>
+
+    {/* Text showing credibility */}
+    <span>
+      Over <strong>10,000+</strong> professionals trust us
+    </span>
   </div>
 );
 
+// Reusable card component for features section
 const FeatureCard = ({ icon, bgClass, title, subtitle, description }) => (
   <div className="card">
-    <div className={`icon ${bgClass}`}>{icon}</div>
+
+    {/* Icon with dynamic background color */}
+    <div className={`icon ${bgClass}`}>
+      {icon}
+    </div>
+
+    {/* Title */}
     <h3>{title}</h3>
+
+    {/* Small subtitle */}
     <small>{subtitle}</small>
+
+    {/* Description */}
     <p>{description}</p>
   </div>
 );
 
 // --- Main Component ---
 const SmartMarketing = () => {
-  // Data array for the features section
+
+  // Data array for features (clean approach instead of hardcoding UI)
   const featuresData = [
     {
       icon: '🎓',
@@ -60,29 +80,38 @@ const SmartMarketing = () => {
 
   return (
     <>
-      {/* Hero Section */}
+      {/* ===== Hero Section ===== */}
       <section className="hero">
+
+        {/* Main heading */}
         <h1>
           Code Your Career<br />
           <span>PREPARE. PRACTICE. PERFORM</span>
         </h1>
+
+        {/* Supporting text */}
         <p>
           Experience the joy of learning through real-world problem solving.
           Build skills that transform your passion into a powerful tech career.
         </p>
 
+        {/* CTA buttons + trust badge */}
         <div className="hero-actions">
           <button className="btn primary">Book your Demo</button>
           <button className="btn outline">Our services</button>
+
+          {/* Social proof component */}
           <TrustBadge />
         </div>
       </section>
 
-      {/* Features Grid Section */}
+      {/* ===== Features Section ===== */}
       <section className="features">
+
+        {/* Looping through featuresData to render cards dynamically */}
         {featuresData.map((item, index) => (
           <FeatureCard
-            key={index}
+            key={index} // key is required for list rendering
             icon={item.icon}
             bgClass={item.bgClass}
             title={item.title}
@@ -95,4 +124,5 @@ const SmartMarketing = () => {
   );
 };
 
+// Exporting component so it can be used in routing/pages
 export default SmartMarketing;

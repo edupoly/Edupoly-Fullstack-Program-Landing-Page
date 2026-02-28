@@ -1,9 +1,10 @@
-/* ================= JOURNEY ================= */
+/* ================= JOURNEY =================
 .journey-section {
   padding: 130px 20px;
 }
 
 /* HEADER */
+/*
 .journey-header {
   text-align: center;
   margin-bottom: 80px;
@@ -34,8 +35,7 @@
   opacity: 0.8;
   margin-top: 8px;
 }
-
-/* CONTAINER */
+/*
 .journey-container {
   max-width: 1000px;
   margin: auto;
@@ -44,7 +44,7 @@
   gap: 20px;
 }
 
-/* CARD */
+/* CARD 
 .journey-card {
   background: rgba(255,255,255,0.05);
   border-radius: 20px;
@@ -60,7 +60,7 @@
   box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 }
 
-/* LEFT */
+/* LEFT 
 .journey-left {
   display: flex;
   gap: 18px;
@@ -92,7 +92,7 @@
   opacity: 0.8;
 }
 
-/* RIGHT */
+/* RIGHT 
 .journey-right {
   position: absolute;
   right: 20px;
@@ -107,7 +107,7 @@
   transform: rotate(180deg);
 }
 
-/* EXPAND */
+/* EXPAND 
 .journey-expand {
   max-height: 0;
   overflow: hidden;
@@ -119,7 +119,7 @@
   margin-top: 20px;
 }
 
-/* SKILLS */
+/* SKILLS 
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
@@ -137,7 +137,7 @@
   font-size: 13px;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE ================= 
 @media(max-width:600px) {
   .journey-header h2 {
     font-size: 28px;
@@ -147,3 +147,4 @@
     flex-direction: column;
   }
 }
+  */

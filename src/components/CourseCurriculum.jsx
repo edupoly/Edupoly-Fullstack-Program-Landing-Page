@@ -1,13 +1,22 @@
+// Importing React hook for state management
 import { useState } from "react";
+
+// Importing icons for UI
 import { FaChevronDown, FaBookOpen } from "react-icons/fa";
 
+// Main component for Course Curriculum (Accordion UI)
 export default function CourseCurriculum() {
+
+  // State to track which module is open
   const [openIndex, setOpenIndex] = useState(0);
 
+  // Curriculum data (structured modules)
   const curriculum = [
     {
       module: "Module 1",
       title: "JavaScript Foundations & Building Blocks",
+
+      // Topics inside module
       topics: [
         "Variables: var, let, const",
         "Data Types & Operators",
@@ -17,6 +26,7 @@ export default function CourseCurriculum() {
         "Typecasting"
       ]
     },
+
     {
       module: "Module 2",
       title: "JavaScript Data Structures",
@@ -28,6 +38,7 @@ export default function CourseCurriculum() {
         "Working with Strings & JSON"
       ]
     },
+
     {
       module: "Module 3",
       title: "Functional Programming & OOP",
@@ -39,6 +50,7 @@ export default function CourseCurriculum() {
         "Array Methods & Closures"
       ]
     },
+
     {
       module: "Module 4",
       title: "Asynchronous JS, Events & DOM",
@@ -50,6 +62,7 @@ export default function CourseCurriculum() {
         "json-server & CRUD Operations"
       ]
     },
+
     {
       module: "Module 5",
       title: "TypeScript & ReactJS Foundation",
@@ -61,6 +74,7 @@ export default function CourseCurriculum() {
         "Parent-Child Communication"
       ]
     },
+
     {
       module: "Module 6",
       title: "Components & Lifecycle Hooks",
@@ -72,6 +86,7 @@ export default function CourseCurriculum() {
         "HOC & Pure Components"
       ]
     },
+
     {
       module: "Module 7",
       title: "Forms & Routing",
@@ -83,6 +98,7 @@ export default function CourseCurriculum() {
         "useNavigate & useParams"
       ]
     },
+
     {
       module: "Module 8",
       title: "Redux & Redux Toolkit",
@@ -94,6 +110,7 @@ export default function CourseCurriculum() {
         "CRUD with json-server"
       ]
     },
+
     {
       module: "Module 9",
       title: "Projects & Case Studies",
@@ -105,6 +122,7 @@ export default function CourseCurriculum() {
         "SSR – Merits & Demerits"
       ]
     },
+
     {
       module: "Module 10",
       title: "Advanced JavaScript Concepts",
@@ -120,19 +138,29 @@ export default function CourseCurriculum() {
   return (
     <section className="curriculum-explorer">
 
-      {/* HEADER */}
+      {/* ===== HEADER SECTION ===== */}
       <div className="curriculum-header">
+
+        {/* Tag */}
         <span className="curriculum-tag">Course Blueprint</span>
+
+        {/* Title */}
         <h2>Course Curriculum</h2>
+
+        {/* Description */}
         <p>
           A structured, industry-aligned curriculum designed to build
           strong foundations and advanced expertise.
         </p>
       </div>
 
-      {/* MODULES */}
+      {/* ===== MODULE LIST (Accordion) ===== */}
       <div className="curriculum-list">
+
+        {/* Loop through all modules */}
         {curriculum.map((item, index) => {
+
+          // Check if current module is open
           const isOpen = index === openIndex;
 
           return (
@@ -140,21 +168,31 @@ export default function CourseCurriculum() {
               className={`curriculum-card ${isOpen ? "active" : ""}`}
               key={index}
             >
+
+              {/* Header button (click to expand/collapse) */}
               <button
                 className="curriculum-head"
-                onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                onClick={() =>
+                  // Toggle logic (close if already open)
+                  setOpenIndex(isOpen ? -1 : index)
+                }
               >
+
+                {/* Left side (icon + title) */}
                 <div className="curriculum-title">
                   <FaBookOpen />
+
                   <div>
                     <span>{item.module}</span>
                     <h3>{item.title}</h3>
                   </div>
                 </div>
 
+                {/* Arrow icon (can rotate with CSS when active) */}
                 <FaChevronDown className="arrow" />
               </button>
 
+              {/* Body (topics list) */}
               <div className="curriculum-body">
                 <ul>
                   {item.topics.map((topic, i) => (
@@ -162,6 +200,7 @@ export default function CourseCurriculum() {
                   ))}
                 </ul>
               </div>
+
             </div>
           );
         })}
