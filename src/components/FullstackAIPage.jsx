@@ -395,7 +395,11 @@ export default function HeroRoadmap() {
       {/* ========== HERO SECTION ========== */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 py-5 md:py-10 flex flex-col md:flex-row items-center min-h-[80vh]">
         {/* Left column: headline and CTA */}
+        {/* Small badge */}
         <div className="md:w-1/2 z-10 text-center md:text-left">
+          <span className="react-badge">
+            #1 Project Based Practical Training
+          </span>
           <h1
             className="text-8xl md:text-8xl md:leading-[1.25] font-extrabold leading-none bg-gradient-to-r from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent"
             id="myname"
