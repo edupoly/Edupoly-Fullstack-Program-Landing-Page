@@ -333,3 +333,16 @@ html.light .timeline-progress {
 html.light .navbar.scrolled {
   box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2) !important;
 }
+
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.timeline-wrapper {
+  overflow: hidden;
+}
+.timeline-row {
+  max-width: 100%;
+}
