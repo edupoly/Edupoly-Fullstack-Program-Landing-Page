@@ -41,7 +41,7 @@ export default function HeroRoadmap() {
       },
       {
         threshold: 0.2, // trigger when at least 20% of the row is visible
-      }
+      },
     );
 
     rows.forEach((row) => observer.observe(row));
@@ -228,42 +228,187 @@ export default function HeroRoadmap() {
    * Delay classes are used for floating animation timing.
    */
   const iconList = [
-    ["JavaScript", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", 96, 0, 0, ""],
-    ["TypeScript", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", 80, 128, -8, "delay-1"],
-    ["React", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", 80, -16, -144, "delay-2"],
-    ["Python", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", 80, 8, 144, "delay-3"],
-    ["MongoDB", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", 64, -144, -16, "delay-4"],
-    ["Node.js", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", 64, 144, 96, "delay-5"],
-    ["Java", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", 64, -128, 128, "delay-6"],
-    ["AWS", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", 64, 192, -80, "delay-7"],
-    ["Redux", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg", 48, 64, -208, "delay-8"],
-    ["Docker", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", 48, 80, 208, "delay-9"],
-    ["Git", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", 64, -160, -160, "delay-2"],
-    ["HTML5", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", 64, -160, 160, "delay-4"],
-    ["CSS3", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", 64, 160, -160, "delay-6"],
-    ["Tailwind CSS", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", 64, 160, 160, "delay-8"],
-    ["Next.js", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", 48, -192, 0, "delay-1"],
-    ["PostgreSQL", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", 48, 192, 0, "delay-3"],
-    ["React Router", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactrouter/reactrouter-original.svg", 56, -256, -64, "delay-5"],
-    ["Django", "https://cdn.iconscout.com/icon/free/png-256/free-django-logo-icon-svg-download-png-3029366.png", 56, -240, 80, "delay-7"],
-    ["Angular", "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg", 56, 256, -64, "delay-2"],
-    ["DEV", "https://static.thenounproject.com/png/5402474-200.png", 48, 240, 80, "delay-4"],
+    [
+      "JavaScript",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      96,
+      0,
+      0,
+      "",
+    ],
+    [
+      "TypeScript",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      80,
+      128,
+      58,
+      "delay-1",
+    ],
+    [
+      "React",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      80,
+      -16,
+      -144,
+      "delay-2",
+    ],
+    [
+      "Python",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      80,
+      8,
+      244,
+      "delay-3",
+    ],
+    [
+      "MongoDB",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+      64,
+      -114,
+      -35,
+      "delay-4",
+    ],
+    [
+      "Node.js",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+      64,
+      -24,
+      106,
+      "delay-5",
+    ],
+    [
+      "Java",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+      64,
+      -128,
+      128,
+      "delay-6",
+    ],
+    [
+      "AWS",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+      64,
+      112,
+      -80,
+      "delay-7",
+    ],
+    [
+      "Redux",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+      48,
+      64,
+      -208,
+      "delay-8",
+    ],
+    [
+      "Docker",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+      48,
+      80,
+      158,
+      "delay-9",
+    ],
+    [
+      "Git",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+      64,
+      -120,
+      -160,
+      "delay-2",
+    ],
+    [
+      "HTML5",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      64,
+      -160,
+      260,
+      "delay-4",
+    ],
+    [
+      "CSS3",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      64,
+      160,
+      -160,
+      "delay-6",
+    ],
+    [
+      "Tailwind CSS",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      64,
+      160,
+      260,
+      "delay-8",
+    ],
+    [
+      "Next.js",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      48,
+      -192,
+      30,
+      "delay-1",
+    ],
+    [
+      "PostgreSQL",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+      48,
+      192,
+      0,
+      "delay-3",
+    ],
+    [
+      "React Router",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactrouter/reactrouter-original.svg",
+      56,
+      -256,
+      -64,
+      "delay-5",
+    ],
+    [
+      "Django",
+      "https://cdn.iconscout.com/icon/free/png-256/free-django-logo-icon-svg-download-png-3029366.png",
+      56,
+      -270,
+      80,
+      "delay-7",
+    ],
+    [
+      "Angular",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+      56,
+      256,
+      -64,
+      "delay-2",
+    ],
+    [
+      "DEV",
+      "https://static.thenounproject.com/png/5402474-200.png",
+      48,
+      240,
+      180,
+      "delay-4",
+    ],
   ];
 
   return (
     <>
       {/* ========== HERO SECTION ========== */}
-      <section className="max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-20 flex flex-col md:flex-row items-center min-h-[80vh]">
+      <section className="max-w-7xl mx-auto px-6 md:px-10 py-5 md:py-10 flex flex-col md:flex-row items-center min-h-[80vh]">
         {/* Left column: headline and CTA */}
         <div className="md:w-1/2 z-10 text-center md:text-left">
           <h1
-            className="text-5xl md:text-7xl font-extrabold leading-tight bg-gradient-to-r from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent"
+            className="text-8xl md:text-8xl md:leading-[1.25] font-extrabold leading-none bg-gradient-to-r from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent"
             id="myname"
           >
-            Become Job Ready <br />
-            Fullstack with <br />
+            AI Powered <br />
+          </h1>
+          <h1
+            className="text-4xl md:text-5xl md:leading-[1.25] font-extrabold leading-none bg-gradient-to-r from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent"
+            id="myname"
+          >
+            Fullstack Developer <br />
             <span className="bg-gradient-to-r from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent">
-              AI Powered Developer
+              Programme
             </span>
           </h1>
 
@@ -306,7 +451,7 @@ export default function HeroRoadmap() {
                     height: size,
                     borderRadius: "12px",
                     boxShadow: "0 10px 25px rgba(0,0,0,0.3)",
-                    padding: "3px", // space for pseudo‑border effect
+                    padding: "10px", // space for pseudo‑border effect
                     background: "transparent !important",
                     objectFit: "cover",
                   }}
